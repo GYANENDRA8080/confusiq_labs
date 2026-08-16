@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="icon" href="{% static 'img/logo.png' %}">
+    <style>
+        #header { background: #0b1330; }
+        #branding h1 { color: #fff; }
+        #branding h1 a:link, #branding h1 a:visited { color: #22d3ee; }
+        div.breadcrumbs { background: #101b42; }
+        a:link, a:visited { color: #0b63b3; }
+    </style>
+{% endblock %}

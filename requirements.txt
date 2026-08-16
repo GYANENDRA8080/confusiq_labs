@@ -1,0 +1,27 @@
+# ConfusIQ Labs -- base project dependencies
+# Install: pip install -r requirements.txt
+
+Django>=5.0,<5.2
+djangorestframework>=3.15,<3.16
+django-htmx>=1.19,<1.20
+django-cors-headers>=4.4,<4.5
+python-decouple>=3.8,<3.9
+Pillow>=11.0,<11.4
+
+# Production
+gunicorn>=22.0,<22.1
+whitenoise>=6.7,<6.8
+dj-database-url>=2.2,<2.3
+
+# ---------------------------------------------------------------------------
+# FUTURE (jab woh feature banega tab uncomment karke install karna, abhi
+# rehne do taake base setup halka rahe)
+# ---------------------------------------------------------------------------
+# openpyxl              # Excel (.xlsx) read/write -- health data / lat-lon import
+# pandas                # Excel/CSV data cleaning aur analysis
+# geopy                 # lat-long se distance nikalna
+# django-leaflet         # ya folium -- map par boundary/markers dikhana
+# psycopg2-binary        # Postgres driver (prod database)
+# openai / anthropic     # chatbot ke liye LLM API client
+# celery                 # background jobs (bade Excel imports, chatbot queue)
+# redis                  # celery broker / caching

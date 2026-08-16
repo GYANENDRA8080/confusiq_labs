@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="wrap hero__inner">
+        <div class="hero__copy">
+            <p class="eyebrow">ConfusIQ Labs · YouTube channel &amp; build-in-public lab</p>
+            <h1>From Confusion <span class="hero__break">to Clarity.</span></h1>
+            <p class="hero__lede">
+                Ek hi Django project — jisme dheere-dheere public health data
+                analysis, learning content, funding-agency tracking aur ek AI
+                chatbot add hote jayenge. Yeh base setup hai: clean, modular,
+                aur har naye module ke liye ready.
+            </p>
+            <div class="hero__actions">
+                <a href="#roadmap" class="btn btn--primary">Dekho Roadmap</a>
+                <a href="/admin/" class="btn btn--ghost">Admin Panel</a>
+            </div>
+        </div>
+
+        <div class="hero__emblem" aria-hidden="true">
+            <div class="emblem">
+                <div class="emblem__ring emblem__ring--outer"></div>
+                <div class="emblem__ring emblem__ring--inner"></div>
+                <div class="emblem__core">IQ</div>
+                <span class="emblem__chip emblem__chip--1">💡</span>
+                <span class="emblem__chip emblem__chip--2">📊</span>
+                <span class="emblem__chip emblem__chip--3">💻</span>
+                <span class="emblem__chip emblem__chip--4">🧠</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="demo wrap">
+    <div class="panel">
+        <div class="panel__text">
+            <h2>htmx demo — bina reload kiye</h2>
+            <p>Yeh button server se live time mangwata hai aur sirf neeche ka chhota fragment update hota hai, poora page nahi.</p>
+        </div>
+        <div class="panel__action">
+            <button class="btn btn--primary"
+                    hx-get="{% url 'core:htmx_clock' %}"
+                    hx-target="#clock-fragment"
+                    hx-swap="innerHTML">
+                Server Time Refresh Karo
+            </button>
+            <div id="clock-fragment" class="clock-fragment">
+                <p class="muted">Button dabao — time yaha aayega.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="roadmap" class="roadmap wrap">
+    <div class="section-head">
+        <p class="eyebrow">Kya aage aa raha hai</p>
+        <h2>Project Roadmap</h2>
+        <p class="muted">Yeh cards Django Admin se control hote hain — RoadmapModule model me add/edit karo, code chhoone ki zaroorat nahi.</p>
+    </div>
+
+    {% if roadmap_modules %}
+        <div class="card-grid">
+            {% for module in roadmap_modules %}
+                <article class="card">
+                    <div class="card__icon">{{ module.icon }}</div>
+                    <h3>{{ module.name }}</h3>
+                    <p>{{ module.description }}</p>
+                    <span class="badge badge--{{ module.status }}">{{ module.get_status_display }}</span>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Abhi koi roadmap module add nahi hua.</p>
+            <p class="muted">Admin panel me jaake <strong>Core &rsaquo; Roadmap modules</strong> se add karo — e.g. "Public Health Data Analysis", "Learning Content", "Funding Agency Tracker", "AI Chatbot".</p>
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

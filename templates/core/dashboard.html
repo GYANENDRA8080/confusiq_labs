@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="wrap dashboard">
+    <div class="section-head">
+        <p class="eyebrow">Internal</p>
+        <h2>Dashboard</h2>
+        <p class="muted">Yeh page future me real dashboard banega (health stats, funding summary, learning progress). Abhi sirf admin-driven announcements ka demo hai.</p>
+    </div>
+
+    {% if announcements %}
+        <div class="announcement-list">
+            {% for a in announcements %}
+                <div class="announcement">
+                    <h3>{{ a.title }}</h3>
+                    <p>{{ a.message }}</p>
+                    <span class="muted small">{{ a.created_at|date:"d M Y, H:i" }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Koi active announcement nahi hai.</p>
+            <p class="muted">Admin panel me jaake <strong>Core &rsaquo; Announcements</strong> se add karo.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
